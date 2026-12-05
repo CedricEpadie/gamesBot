@@ -1,0 +1,24 @@
+# Lancer : docker compose up -d --build        Logs : docker compose logs -f        Arrêter : docker compose down
+# Première connexion (QR code ou code de jumelage) : voir docs/DEPLOIEMENT.md
+services:
+  bot:
+    build: .
+    image: games-bot
+    container_name: gamesbot
+    restart: unless-stopped      # relancé après un plantage ou un redémarrage du serveur
+    env_file: .env               # PREFIX, ADMIN_NUMBERS, MAX_GROUPS, STATE_KEY, GAMES…
+    environment:
+      AUTH_DIR: /data/auth       # session WhatsApp (à ne jamais perdre)
+      DATA_DIR: /data/db         # scores, parties en cours, sauvegardes, packs ajoutés
+    volumes:
+      - gamesbot-data:/data      # volume persistant : survit aux mises à jour de l'image
+    stop_grace_period: 20s
+    mem_limit: 768m
+    security_opt:
+      - no-new-privileges:true   # aucun processus du conteneur ne peut gagner de privilèges
+    cap_drop: [ALL]              # le bot n'a besoin d'aucune capacité Linux particulière
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }   # rotation des journaux (sinon ils grossissent sans fin)
+volumes:
+  gamesbot-data:

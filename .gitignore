@@ -1,0 +1,7 @@
+node_modules
+auth
+.env
+
+# Bases de données et packs ajoutés
+data/
+*.zip
