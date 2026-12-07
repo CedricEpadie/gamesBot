@@ -29,7 +29,7 @@ Détails (session des anciens bots, CI/CD GitHub, sauvegardes, alertes) : **docs
 Sans Docker : Node ≥ 22.13, `npm ci`, `npm start`.
 
 ## Limiter le risque de bannissement
-Voir **docs/ANTIBAN.md**. En bref : file d'envoi unique et espacée, pause automatique sur limite WhatsApp, cache de groupes, plafond `MAX_GROUPS`, reconnexion calme, un seul jeu par groupe, et des **quotas stricts** sur les opérations de groupe du Loup-Garou (une seule partie à la fois avec groupes secrets, 6 groupes créés par jour, 60 opérations par heure, 2,5 à 5 s entre deux opérations). Les parties qui n'ont pas droit aux groupes secrets se jouent en « mode léger » (cartes privées).
+Voir **docs/ANTIBAN.md**. En brefff : file d'envoi unique et espacée, pause automatique sur limite WhatsApp, cache de groupes, plafond `MAX_GROUPS`, reconnexion calme, un seul jeu par groupe, et des **quotas stricts** sur les opérations de groupe du Loup-Garou (une seule partie à la fois avec groupes secrets, 6 groupes créés par jour, 60 opérations par heure, 2,5 à 5 s entre deux opérations). Les parties qui n'ont pas droit aux groupes secrets se jouent en « mode léger » (cartes privées).
 
 ## Réglages
 `.env.example` (essentiel), `docs/reglages-loup.env` et `docs/reglages-imposteur.env` (listes complètes). Un réglage vaut pour tous les jeux, sauf s'il est préfixé : `LOUP_ROLE_SELF_DESTRUCT=45`, `IMPOSTEUR_ROLE_DELIVERY=text`. `GAMES=loup` n'active qu'un jeu.
