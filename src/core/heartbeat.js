@@ -75,7 +75,7 @@ export const startHeartbeat = () => {
 //  • fichier absent ou plus vieux que 2 min → le processus est bloqué ou arrêté ;
 //  • déconnecté depuis plus de `maxDownMin` minutes → WhatsApp injoignable ou session à relier (la reconnexion automatique peut
 //    attendre jusqu’à 10 min : on tolère donc 12 min par défaut).
-export const healthStatus = (hb, now = Date.now(), { maxAgeSec = 120, maxDownMin = 12 } = {}) => {
+export const healthStatus = (hb, now = Date.now(), { maxAgeSec = 0.3, maxDownMin = 3 } = {}) => {
   if (!hb || typeof hb.ts !== 'number') return { ok: false, reason: 'aucun battement de cœur (bot non démarré ?)' }
   if (now - hb.ts > maxAgeSec * 1000) return { ok: false, reason: `plus de battement depuis ${Math.round((now - hb.ts) / 1000)} s (bot bloqué ?)` }
   if (!hb.connected && now - hb.since > maxDownMin * 60_000) return { ok: false, reason: `déconnecté de WhatsApp depuis ${Math.round((now - hb.since) / 60_000)} min` }

@@ -6,7 +6,7 @@ import path from 'node:path'
 export const CODE = { loggedOut: 401, forbidden: 403, clientTooOld: 405, connectionReplaced: 440, restartRequired: 515 }
 
 const BASE_MS = 3000
-const MAX_MS = 120_000
+const MAX_MS = 30_000
 
 // Que faire après une fermeture de connexion ? { delayMs, relink?, note }
 //  • 401 : session invalidée par WhatsApp → nouvelle liaison nécessaire ;

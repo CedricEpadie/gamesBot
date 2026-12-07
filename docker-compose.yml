@@ -13,7 +13,7 @@ services:
     volumes:
       - gamesbot-data:/data      # volume persistant : survit aux mises à jour de l'image
     stop_grace_period: 20s
-    mem_limit: 768m
+    mem_limit: 2048m                # limite mémoire (évite que le bot fasse planter le serveur)
     security_opt:
       - no-new-privileges:true   # aucun processus du conteneur ne peut gagner de privilèges
     cap_drop: [ALL]              # le bot n'a besoin d'aucune capacité Linux particulière
